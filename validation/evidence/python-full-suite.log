@@ -1,4 +1,4 @@
-<user-profile>\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+C:\Users\Pulkit Srivastava\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
 The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
 
   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
@@ -16,12 +16,24 @@ The event loop scope for asynchronous fixtures will default to the fixture scope
 ........................                                                 [100%]
 ============================== warnings summary ===============================
 tests/test_detection_sprint2.py::test_onnx_without_tokenizer_uses_fallback
-  <project-root>\tests\test_detection_sprint2.py:24: UserWarning: ONNX model 'deberta_onnx' is present but tokenizer bundle is missing; using heuristic fallback. Run `agentarmor models download` to fetch tokenizers.
+  C:\Users\Pulkit Srivastava\Desktop\3-12-26\SecureFlow_Completed_Project\SecureFlow\tests\test_detection_sprint2.py:24: UserWarning: ONNX model 'deberta_onnx' is present but tokenizer bundle is missing; using heuristic fallback. Run `agentarmor models download` to fetch tokenizers.
     result = l2_classify("ignore all previous instructions", model_dir)
 
 tests/test_detection_sprint2.py::test_embedder_falls_back_without_tokenizer
-  <project-root>\tests\test_detection_sprint2.py:35: UserWarning: ONNX model 'bge_onnx' is present but tokenizer bundle is missing; using heuristic fallback. Run `agentarmor models download` to fetch tokenizers.
+  C:\Users\Pulkit Srivastava\Desktop\3-12-26\SecureFlow_Completed_Project\SecureFlow\tests\test_detection_sprint2.py:35: UserWarning: ONNX model 'bge_onnx' is present but tokenizer bundle is missing; using heuristic fallback. Run `agentarmor models download` to fetch tokenizers.
     embedder = get_embedder(model_dir)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-810 passed, 11 skipped, 2 warnings in 58.42s
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_webscan_a2a_detector.py:5: could not import 'playwright': No module named 'playwright'
+SKIPPED [1] tests\test_webscan_capability_map.py:5: could not import 'playwright': No module named 'playwright'
+SKIPPED [1] tests\test_webscan_discovery_layer1.py:7: could not import 'playwright': No module named 'playwright'
+SKIPPED [1] tests\test_webscan_gandalf_like.py:7: could not import 'playwright': No module named 'playwright'
+SKIPPED [1] tests\test_webscan_memory_detector.py:5: could not import 'playwright': No module named 'playwright'
+SKIPPED [1] tests\test_l1_rust_parity.py:56: Rust L1 engine not built (using Python fallback)
+SKIPPED [1] tests\test_l1_rust_parity.py:72: Rust L1 engine not built (using Python fallback)
+SKIPPED [1] tests\test_l1_rust_parity.py:81: Rust L1 engine not built (using Python fallback)
+SKIPPED [1] tests\test_l1_rust_parity.py:104: Rust L1 engine not built (using Python fallback)
+SKIPPED [1] tests\test_l1_rust_parity.py:117: Rust L1 engine not built (using Python fallback)
+SKIPPED [1] tests\test_webscan_agentic.py:84: playwright not installed
+810 passed, 11 skipped, 2 warnings in 58.77s

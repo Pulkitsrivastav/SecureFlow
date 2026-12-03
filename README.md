@@ -24,7 +24,7 @@ Each scan records probe-level outcomes, evidence, risk, severity, and recommenda
 
 The desktop application is branded **SecureFlow**. The Python distribution, CLI command, configuration filename, and import package retain the upstream-compatible `agentarmor` / `AgentArmor.toml` names.
 
-The Windows desktop installer for this release is named `AgentArmor_1.5.0_x64-setup.exe`.
+The Windows NSIS desktop installer for this release is named `SecureFlow_1.5.0_x64-setup.exe`.
 
 Python 3.11 is recommended. Python 3.10+ is supported by the package metadata.
 

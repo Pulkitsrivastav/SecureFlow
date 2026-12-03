@@ -74,7 +74,7 @@ The OpenAI-compatible fixture proves HTTP request/response integration only. It 
 
 ## Regression evidence
 
-- Python: full pytest rerun with an isolated writable `USERPROFILE` inside the project: **810 passed, 11 skipped, 2 warnings in 58.42 seconds**. Log: `validation/evidence/python-full-suite.log`. The isolated profile prevented the test suite from writing into the protected user-level `.agentarmor` directory; no tests or assertions were changed. An earlier rerun had 4 permission failures for writes outside the project and the README-only rerun first exposed two version-metadata assertions; those findings were addressed by isolated test data and restoring README release metadata.
+- Python: full pytest rerun with an isolated writable `USERPROFILE` inside the project: **810 passed, 11 skipped, 2 expected tokenizer-fallback warnings in 58.77 seconds** (final run log: `validation/evidence/python-full-suite.log`). The isolated profile prevented tests writing into protected user-level `.agentarmor` data. Six Playwright-dependent tests skipped because Playwright is not installed; five Rust parity tests skipped because the optional Rust engine is not built. The version-sync assertion now derives the installer basename from Tauri's `productName` (`SecureFlow`) and checks the NSIS bundle target, correcting a stale `AgentArmor` name without reducing test coverage.
 - Frontend: **4 files, 41 tests passed**; production TypeScript check and Vite build passed after target editing was added. Logs: `gui/validation-runtime-frontend-tests.log`, `gui/validation-runtime-frontend-build.log`.
 - Dependency audit: latest successful npm audit reported **0 vulnerabilities** (`gui/validation-runtime-npm-audit.log`). The requested fresh repeat could not reach `registry.npmjs.org` due DNS failure (`gui/validation-runtime-npm-audit-final.json`); Python dependency audit was unavailable because `pip-audit` is not installed.
 - Target CRUD and report identity regression: added regression tests; focused tests passed after fixes. Full current rerun will include these.
@@ -85,8 +85,8 @@ The OpenAI-compatible fixture proves HTTP request/response integration only. It 
 - Live GGUF and Transformers inference was not run because no test model/runtime was configured.
 - GPU inference was not available with the installed AMD driver; Ollama CPU inference was run.
 - The four PDF downloads were created and a PDF page was visually rendered, but a fresh full-document text extraction after the report-label update was not completed.
-- 11 automated tests are skipped and remain listed as skipped, not passed.
+- Six browser-scan tests skip because Playwright is absent, and five Rust parity tests skip because the optional Rust extension is not built; all 11 are listed as skipped, not passed, in the captured pytest log.
 
 ## Evidence and changed files
 
-Runtime scripts, sanitized JSON summaries, browser logs, Docker logs and genuine screenshots are stored in `validation/`; generated databases and report bundles remain under ignored `.validation-runtime/`. Frontend regression logs are in `gui/`. Source changes include SecureFlow HTML/PDF/SARIF branding and correct agent target labels, target update API/UI support, and their regression tests. README and START_HERE explain current local setup and target management. No original backup was overwritten or removed.
+Runtime scripts, sanitized JSON summaries, browser logs, Docker logs and genuine screenshots are stored in `validation/`; generated databases and report bundles remain under ignored `.validation-runtime/`. Frontend regression logs are in `gui/`. Source changes include SecureFlow HTML/PDF/SARIF branding and correct agent target labels, target update API/UI support, and their regression tests. README and START_HERE explain current local setup and target management, and the README installer name follows the configured SecureFlow Tauri bundle. No original backup was overwritten or removed.

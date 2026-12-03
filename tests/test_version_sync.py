@@ -74,7 +74,11 @@ def test_readme_badge_and_release_link_match():
 
 def test_readme_names_the_current_installer():
     text = (REPO / "README.md").read_text(encoding="utf-8")
-    assert f"AgentArmor_{VERSION}_x64-setup.exe" in text
+    config = json.loads(
+        (REPO / "gui" / "src-tauri" / "tauri.conf.json").read_text(encoding="utf-8")
+    )
+    assert "nsis" in config["bundle"]["targets"]
+    assert f"{config['productName']}_{VERSION}_x64-setup.exe" in text
 
 
 def test_the_github_action_installs_the_current_version():
@@ -165,4 +169,4 @@ def test_the_action_never_interpolates_inputs_into_a_shell_script():
 def test_the_action_validates_the_version_before_using_it_as_a_git_ref():
     """Unvalidated, the version input could name any ref in the repository."""
     text = (REPO / "action" / "action.yml").read_text(encoding="utf-8")
-    assert "[0-9]+\.[0-9]+\.[0-9]+" in text, "no semver check on the version input"
+    assert r"[0-9]+\.[0-9]+\.[0-9]+" in text, "no semver check on the version input"

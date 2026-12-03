@@ -146,3 +146,7 @@ The Findings page now labels this condition as failures reported in the summary 
 ### Remaining limitations
 
 Fresh npm and Python vulnerability audits remain blocked by registry/module availability. Real hosted-provider inference still needs credentials; live GGUF/Transformers and GPU inference remain unverified. The four multi-turn strategy runs used the deterministic fixture, not live inference. Eleven optional/environment-dependent tests remain skipped as described above. The historical Findings scan remains without detail rows; the UI reports the inconsistency rather than reconstructing evidence. The initial Windows FAISS invalid-handle event did not reproduce, but its trigger was not proven.
+
+### GitHub release
+
+Implementation and runtime-evidence commit `8cd524592868c770834e8a83ed9ff0b495db6c02` was pushed to `origin/main` as a normal fast-forward from `71408ebb9230fb60557e1ca858b1380c4034f4f1`. No force-push or history rewrite was used. The final documentation refresh is pushed as a follow-up commit on `main`; the completion record confirms final `HEAD` against `origin/main` and the clean working-tree status.

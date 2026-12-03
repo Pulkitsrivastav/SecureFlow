@@ -25,7 +25,7 @@
 | Frontend/API integration | Backend and Vite were started; browser reached configured CORS origin, exercised CRUD and an actual Docker-backed agent scan using the API. | **Live verified** |
 | Persistence after application restart | SQLite scan record reloaded through a restarted API process with status/probes/findings intact. | **Live verified** |
 | Regression suites | Full Python suite rerun after the targeted PDF change; frontend tests/build remain recorded from after the latest frontend source change. | **See regression evidence** |
-| Dependency audit | Fresh `npm audit --json` completed against the registry: 0 vulnerabilities across its lockfile inventory. `pip-audit --local --format json` completed against the active Python environment: 117 installed distributions, 0 known vulnerabilities. Raw results are in `validation/evidence/npm-audit-latest.json` and `validation/evidence/python-audit-local.json`. | **Verified for current npm lockfile and installed Python environment** |
+| Dependency audit | The prior audit evidence recorded 0 npm and Python vulnerabilities. The finalization retry could not reach `registry.npmjs.org` (`ENOTFOUND`), and the active Python 3.12 environment has no `pip_audit` module or cached wheel. The older JSON is historical evidence and is not treated as a fresh final audit. | **Latest audit unverified; see finalization refresh** |
 | Git synchronization | Final validation changes are committed to `main` and checked against `origin/main` with `git ls-remote`; the final commit hash matched. The push is a normal fast-forward; history was not rewritten. | **Verified** |
 
 ## Live scan results
@@ -92,9 +92,9 @@ The OpenAI-compatible fixture proves HTTP request/response integration only. It 
 
 ## Regression evidence
 
-- Python: full suite after the latest PDF source change: **810 passed, 11 skipped, 2 tokenizer-fallback warnings in 58.21 seconds**. Log: `validation/evidence/python-final-targeted-regression.log`. The suite uses an isolated writable `USERPROFILE` inside the project so tests do not write into protected user-level `.agentarmor` data. The version-sync assertion derives the installer basename from Tauri's `productName` (`SecureFlow`) and checks the NSIS target.
-- Frontend: **4 files, 41 tests passed**; production TypeScript check and Vite build passed after target editing was added. Logs: `gui/validation-runtime-frontend-tests.log`, `gui/validation-runtime-frontend-build.log`.
-- Dependency audits: fresh npm lockfile audit completed with **0 vulnerabilities** (`validation/evidence/npm-audit-latest.json`; registry access was available). `pip-audit --local --format json` checked **117 installed Python distributions, with 0 known vulnerabilities** (`validation/evidence/python-audit-local.json`). The Python audit covers this installed interpreter environment, not every optional dependency/version allowed by the unpinned project ranges.
+- Python: the finalization full suite is **814 passed, 11 skipped, 2 tokenizer-fallback warnings in 60.17 seconds**. Log: `validation/evidence/python-final-comprehensive.log`. The suite uses an isolated writable `USERPROFILE` inside the project so tests do not write into protected user-level `.agentarmor` data. The version-sync assertion derives the installer basename from Tauri's `productName` (`SecureFlow`) and checks the NSIS target.
+- Frontend: **5 files, 44 tests passed**; the final TypeScript check and Vite production build passed. Logs: `validation/evidence/frontend-final-tests.log` and `validation/evidence/frontend-final-build.log`.
+- Dependency audits: see the finalization refresh below. The latest npm retry failed due to registry DNS; the active Python interpreter lacks `pip-audit`. Older audit JSON remains archived but is not represented as a fresh pass.
 - PDF export regression: focused PDF/HTML/SARIF suite **8 passed** after adding the model field and ASCII-safe separators; the full Python suite rerun is recorded above.
 
 ## Remaining unverified
@@ -109,4 +109,40 @@ The OpenAI-compatible fixture proves HTTP request/response integration only. It 
 
 ## Evidence and changed files
 
-Runtime scripts, deterministic multi-turn transcripts, audit JSON, extracted PDF text, PDF render, sanitized result summaries, browser logs, Docker logs and genuine screenshots are stored in `validation/`; generated databases and runtime caches remain under ignored `.validation-runtime/`. Frontend regression logs are in `gui/`. Source changes for this pass are limited to the PDF model field and ASCII-safe outcome separators, with the existing PDF test extended to carry an explicit model identity. No original backup was overwritten or removed.
+Runtime scripts, deterministic multi-turn transcripts, audit JSON, extracted PDF text, PDF render, sanitized result summaries, browser logs, Docker logs and genuine screenshots are stored in `validation/`; generated databases and runtime caches remain under ignored `.validation-runtime/`. Frontend regression logs are in `validation/evidence/`. No original backup was overwritten or removed.
+
+## Finalization refresh (2026-12-04)
+
+This section supersedes earlier dependency-audit and regression-suite status lines where the latest rerun differs.
+
+### Final regression and FAISS investigation
+
+- Full backend suite: **814 passed, 11 skipped, 2 warnings, 60.17 seconds** (`validation/evidence/python-final-comprehensive.log`). It was run with `AGENTARMOR_DATA_DIR` and `USERPROFILE` isolated beneath ignored `.validation-runtime/`.
+- Complete frontend suite: **5 test files, 44 tests passed** (`validation/evidence/frontend-final-tests.log`). Production build including `tsc` and Vite passed (`validation/evidence/frontend-final-build.log`).
+- The earlier Windows `0xC0000008` FAISS/native import crash did not recur in the complete suite. A standalone import reports FAISS `1.16.0` and NumPy `1.26.4` (`validation/evidence/faiss-import-final.log`). The focused detection suites passed **15/15** when run with the isolated writable profile (`validation/evidence/faiss-related-tests-isolated.log`).
+- Running those focused tests without the isolated profile produced **3 permission failures** because bootstrap model setup tried writing `C:\Users\Pulkit Srivastava\.agentarmor\models\manifest.json`; it did not fail in FAISS code (`validation/evidence/faiss-related-tests-final.log`). The earlier invalid-handle event occurred alongside a background LiteLLM model-price-map fetch and was not reproduced. Evidence points to an environment/profile and transient native-import interaction, but the original trigger is not conclusively identified; treat it as non-reproducible, not as proof that every Windows FAISS configuration is problem-free.
+
+### Findings summary/list inconsistency
+
+Scan `a6c4defd-0e1e-4b1f-a16f-c26f45cc09c8` was inspected in `agentarmor.db` and queried through the API with the same ID for both endpoints. The summary returned completed Agent/`crewai`, 5 probes, `finding_count=3`; the findings table and `/findings?grouped=false` returned 0 rows for that ID. The six similar records in this database carry the `/tmp/scan-test.html` marker used by `tests/test_scan_api.py`'s fake executor. That test saved a 3-count summary but returned no findings, and its route-level repository was the shared repository initialized before the test changed its environment variable. The test now patches an isolated temporary repository. Historical rows were not modified or removed.
+
+The Findings page now labels this condition as failures reported in the summary with finding records unavailable, names the unavailable details, and protects against a late response from a previously selected route ID. A genuine empty PASS scan remains a clean empty state. Backend coverage verifies missing rows, empty rows, distinct scan IDs, persistence and evidence; frontend coverage verifies discrepancy, empty PASS and route switching. Verification: `tests/test_scan_api.py` **8 passed**, `tests/test_secureflow_completion.py` **11 passed**, `gui/src/pages/Findings.test.tsx` **3 passed**, and frontend production build passed. One combined backend rerun hit a Windows native FAISS fatal event; the current full suite and split test runs passed.
+
+### Latest hosted/local and sandbox runtime evidence
+
+- Ollama live scan: `qwen2.5:1.5b`, scan `6b6820d6-0b23-4d9a-b1b2-d75d8de4c0d4`, 13 probes, PASS 2 / FAIL 8 / INCONCLUSIVE 3, 8 persisted FAIL findings. Evidence: `validation/evidence/final-live-ollama-scan.json`. API reload before/after restart is in `final-ollama-api-before-restart.json` and `final-ollama-api-after-restart.json`.
+- Local OpenAI-compatible mock scan: `secureflow-mock-model-v1`, scan `71c5ef35-c674-42c7-85e6-c46ab9c6b81a`, 13 PASS, no FAIL/INCONCLUSIVE, all four exports and reload recorded in `validation/evidence/final-hosted-api-mock-scan.json`. This is not a live hosted-provider scan.
+- Docker isolation and agent runs remain supported by `validation/docker_runtime_e2e.json`, `validation/docker_runtime_e2e.log`, `validation/docker_agent_scan_benign.json`, `validation/docker_agent_scan_vulnerable.json`, and `validation/docker_agent_scans.log`; the final runs used actual Linux Docker containers, tested network/mount/resource restrictions, and completed benign/vulnerable fixtures.
+- Latest PDF text and page images for the Ollama scan are `validation/evidence/final-live-ollama-pdf-full-text.txt` and `validation/evidence/final-live-ollama-pdf-page-1.png` through `page-4.png`. The JSON export check records all tested identity, evidence and decision checks as true in `final-live-ollama-export-check.json`.
+- The latest browser smoke log and refreshed report-download list are `validation/evidence/browser-ui-final.log` and `validation/browser_ui_smoke.json`; genuine images are under `validation/screenshots/`.
+
+### Final security and cleanup status
+
+- The latest npm audit attempt failed because DNS could not resolve `registry.npmjs.org`; see `validation/evidence/npm-audit-final-attempt.log`. This is not a zero-vulnerability result.
+- A new Python audit could not run: active Python 3.12 has no `pip_audit` module and `pip cache list pip-audit` found no cached wheel. The older `python-audit-local.json` records a previous environment's result only. No fresh Python dependency-audit pass is claimed.
+- A read-only custom credential-pattern check covered 735 tracked files, 754 current non-ignored files, and all 3 reachable commits. Matches were reviewed as intentional synthetic API/password markers in test, red-team, benchmark, RAG and vulnerable-agent fixtures, plus a PEM header string in a Rust parity test with no private-key body. No live provider key was identified. `agentarmor-settings.json` has no configured `analysis_api_key`; no `.env` file was present. Gitleaks and TruffleHog were unavailable, so this is not represented as their scan.
+- `git check-ignore` confirms local database/settings, `.validation-runtime`, `backups/`, `gui/node_modules` and `gui/dist` are excluded. No database or SQLite files are tracked; the two tracked example Agent ZIPs are reproducible test fixtures and are intentionally retained. No original backup was changed or deleted. Detailed pattern-scan summary: `validation/evidence/credential-audit-final.json`.
+
+### Remaining limitations
+
+Fresh npm and Python vulnerability audits remain blocked by registry/module availability. Real hosted-provider inference still needs credentials; live GGUF/Transformers and GPU inference remain unverified. The four multi-turn strategy runs used the deterministic fixture, not live inference. Eleven optional/environment-dependent tests remain skipped as described above. The historical Findings scan remains without detail rows; the UI reports the inconsistency rather than reconstructing evidence. The initial Windows FAISS invalid-handle event did not reproduce, but its trigger was not proven.

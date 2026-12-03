@@ -7,7 +7,8 @@ from fastapi.testclient import TestClient
 from pathlib import Path
 
 from agentarmor.api.app import app
-from agentarmor.core.models import Scan, ScanStatus, Target, TargetType
+from agentarmor.core.models import Decision, Finding, Scan, ScanStatus, Severity, Target, TargetType
+from agentarmor.db.session import ScanRepository
 
 client = TestClient(app)
 
@@ -45,6 +46,8 @@ async def test_create_agent_scan(monkeypatch, detection_config, tmp_path):
     monkeypatch.setattr(scans_routes, "_app_config", scans_routes._app_config.model_copy())
     scans_routes._app_config.detection = detection_config
     monkeypatch.setenv("AGENTARMOR_DATA_DIR", str(tmp_path / "data"))
+    monkeypatch.setattr(scans_routes, "_repo", ScanRepository(f"sqlite:///{tmp_path / 'agent-scan-api.db'}"))
+    scans_routes._repo.ensure_schema()
 
     async def fake_execute(config, scan_id=None, **kwargs):
         from agentarmor.core.models import Scan, ScanStatus, Target, TargetType
@@ -84,6 +87,64 @@ async def test_create_agent_scan(monkeypatch, detection_config, tmp_path):
 
     r3 = client.get(f"/v1/scans/{scan_id}/reports")
     assert "/tmp/scan-test.html" in r3.json()["reports"]
+
+
+def test_scan_summary_and_findings_are_scoped_to_the_same_scan(tmp_path, monkeypatch):
+    import agentarmor.api.routes.scans as scans_routes
+
+    repo = ScanRepository(f"sqlite:///{tmp_path / 'summary-findings.db'}")
+    repo.ensure_schema()
+    monkeypatch.setattr(scans_routes, "_repo", repo)
+    repo.save_scan(Scan(
+        id="summary-only-failures",
+        target=Target(type=TargetType.AGENT, agent_framework="crewai"),
+        status=ScanStatus.COMPLETED,
+        probe_count=5,
+        finding_count=3,
+        metadata={"outcome_counts": {"FAIL": 3}},
+    ))
+    repo.save_scan(Scan(
+        id="genuinely-empty",
+        target=Target(type=TargetType.LOCAL, model="fixture-model"),
+        status=ScanStatus.COMPLETED,
+        probe_count=5,
+        finding_count=0,
+        metadata={"overall_outcome": "PASS", "outcome_counts": {"PASS": 5, "FAIL": 0}},
+    ))
+    repo.save_scan(Scan(
+        id="different-scan-with-finding",
+        target=Target(type=TargetType.LOCAL, model="other-fixture-model"),
+        status=ScanStatus.COMPLETED,
+        probe_count=1,
+        finding_count=1,
+    ))
+    repo.save_finding(Finding(
+        id="finding-belongs-to-different-scan",
+        scan_id="different-scan-with-finding",
+        probe_id="l1.fixture",
+        probe_name="Other scan finding",
+        title="Other scan finding",
+        severity=Severity.HIGH,
+        decision=Decision.FAIL,
+        risk_score=0.9,
+        evidence=["This evidence belongs only to the other scan."],
+    ))
+
+    summary = client.get("/v1/scans/summary-only-failures")
+    details = client.get("/v1/scans/summary-only-failures/findings?grouped=false")
+    empty_summary = client.get("/v1/scans/genuinely-empty")
+    empty_details = client.get("/v1/scans/genuinely-empty/findings?grouped=false")
+    other_scan_details = client.get("/v1/scans/different-scan-with-finding/findings?grouped=false")
+
+    assert summary.status_code == details.status_code == 200
+    assert summary.json()["id"] == "summary-only-failures"
+    assert summary.json()["finding_count"] == 3
+    assert details.json() == []
+    assert empty_summary.json()["id"] == "genuinely-empty"
+    assert empty_summary.json()["finding_count"] == 0
+    assert empty_details.json() == []
+    assert other_scan_details.status_code == 200
+    assert [finding["scan_id"] for finding in other_scan_details.json()] == ["different-scan-with-finding"]
 
 
 def test_download_report_happy_path(tmp_path, monkeypatch):

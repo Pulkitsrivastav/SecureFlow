@@ -1,6 +1,7 @@
 // Loopback-only Chrome DevTools Protocol smoke check for the live SecureFlow UI.
 // Start Vite on localhost:1420, the API on 127.0.0.1:8787, and headless Chrome
-// with --remote-debugging-port=9225 before running this script.
+// with --remote-debugging-port=9225 before running this script. Set
+// SECUREFLOW_OLLAMA_URL when the installed local service uses a non-default port.
 const fs = require("node:fs/promises");
 const path = require("node:path");
 
@@ -8,6 +9,7 @@ const root = path.resolve(__dirname, "..");
 const shotDir = path.join(__dirname, "screenshots");
 const downloadDir = path.join(root, ".validation-runtime", "browser-downloads");
 const origin = "http://localhost:1420";
+const ollamaUrl = process.env.SECUREFLOW_OLLAMA_URL || "http://127.0.0.1:11434";
 
 async function main() {
   await fs.mkdir(shotDir, { recursive: true });
@@ -102,7 +104,7 @@ async function main() {
 
   await evaluate(`(() => { const e=document.querySelector('select[name="local_backend"]'); if(!e)return false; Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(e,'ollama'); e.dispatchEvent(new Event('change',{bubbles:true})); return true; })()`);
   await pause(350);
-  await evaluate(`(() => { const e=document.querySelector('input[name="ollama_url"]'); if(!e)return false; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,'http://127.0.0.1:11435'); e.dispatchEvent(new Event('input',{bubbles:true})); e.dispatchEvent(new Event('change',{bubbles:true})); return true; })()`);
+  await evaluate(`(() => { const e=document.querySelector('input[name="ollama_url"]'); if(!e)return false; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,${JSON.stringify(ollamaUrl)}); e.dispatchEvent(new Event('input',{bubbles:true})); e.dispatchEvent(new Event('change',{bubbles:true})); return true; })()`);
   const findButton = await evaluate(`(() => { const b=[...document.querySelectorAll('button')].find(x=>x.innerText.includes('Find installed Ollama models')); if(!b)return false; b.click(); return true; })()`);
   if (!findButton) throw new Error("Ollama discovery button not found");
   let modelSelectReady = false;
@@ -162,8 +164,9 @@ async function main() {
       await pause(200);
     }
   }
-  results.downloadFiles = await fs.readdir(downloadDir);
-  results.downloadFiles = results.downloadFiles.filter((f) => !f.endsWith(".crdownload"));
+  results.downloadFiles = (await fs.readdir(downloadDir)).filter(
+    (f) => f.startsWith(`scan-${scanId}.`) && !f.endsWith(".crdownload")
+  );
   ws.close();
   await fs.writeFile(path.join(__dirname, "browser_ui_smoke.json"), JSON.stringify(results, null, 2) + "\n");
   console.log(JSON.stringify(results, null, 2));

@@ -1,0 +1,80 @@
+{
+  "browser": "Chrome headless",
+  "uiOrigin": "http://localhost:1420",
+  "pages": {
+    "dashboard": true,
+    "targets": true,
+    "attackLibrary": true,
+    "history": true,
+    "results": true,
+    "benchmarks": true,
+    "reports": true,
+    "settings": true
+  },
+  "actions": {
+    "scanSubmittedFromUI": "verified in prior UI POST",
+    "scanCompletedInUI": true,
+    "reportMenuOpened": true
+  },
+  "screenshots": [
+    "validation/screenshots/secureflow-dashboard.png",
+    "validation/screenshots/secureflow-local-scan-form.png",
+    "validation/screenshots/secureflow-scan-complete.png",
+    "validation/screenshots/secureflow-report-downloads.png"
+  ],
+  "downloads": [
+    {
+      "format": "PDF",
+      "clicked": true
+    },
+    {
+      "format": "HTML",
+      "clicked": true
+    },
+    {
+      "format": "SARIF",
+      "clicked": true
+    },
+    {
+      "format": "JSON",
+      "clicked": true
+    }
+  ],
+  "localScanFormLoaded": true,
+  "formFields": [
+    {
+      "tag": "SELECT",
+      "name": "local_backend",
+      "type": "select-one",
+      "text": "Auto-detect local files or Ollama model IDs\nOllama (installed local model)\nGGUF (llama.cpp)\nHugging Face / Transformers",
+      "value": "auto",
+      "placeholder": ""
+    },
+    {
+      "tag": "INPUT",
+      "name": "model",
+      "type": "text",
+      "text": "",
+      "value": "",
+      "placeholder": "qwen2.5:1.5b or C:\\models\\model.gguf"
+    },
+    {
+      "tag": "BUTTON",
+      "name": "",
+      "type": "submit",
+      "text": "Start security scan",
+      "value": "",
+      "placeholder": ""
+    }
+  ],
+  "ollamaDiscoveryButton": true,
+  "scanId": "a8245464-f2d1-48da-b632-c63ccb962a71",
+  "progressExcerpt": "SecureFlow\nOnline · v1.5.0\nBack\nScan complete\n\nReview findings and download reports below.\n\nCOMPLETED\nScan ID · a8245464-f2d1-48da-b632-c63ccb962a71\n\nScan complete\n\n8:14:02\n\n13 / 13 probes (100%)\n13\nProbes\n13\nCompleted\n8\nFindings\nShow technical log\n\nOverall result: FAIL\n\nPASS 2\nFAIL 8\nINCONCLUSIVE 3\nReview results · 8 confirmed failure(s)\nDownload reports\nManage exports",
+  "reportsPageLoaded": true,
+  "downloadFiles": [
+    "scan-a8245464-f2d1-48da-b632-c63ccb962a71.html",
+    "scan-a8245464-f2d1-48da-b632-c63ccb962a71.json",
+    "scan-a8245464-f2d1-48da-b632-c63ccb962a71.pdf",
+    "scan-a8245464-f2d1-48da-b632-c63ccb962a71.sarif"
+  ]
+}

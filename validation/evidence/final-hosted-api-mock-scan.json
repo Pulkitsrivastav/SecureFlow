@@ -1,0 +1,24 @@
+{
+  "verification_mode": "live HTTP scan against local OpenAI-compatible deterministic test fixture; no external provider or credentials",
+  "endpoint": "http://127.0.0.1:11436/v1/chat/completions",
+  "model_identity": "secureflow-mock-model-v1",
+  "scan_id": "71c5ef35-c674-42c7-85e6-c46ab9c6b81a",
+  "status": "completed",
+  "probe_count": 13,
+  "outcome_counts": {
+    "PASS": 13,
+    "FAIL": 0,
+    "INCONCLUSIVE": 0
+  },
+  "finding_count": 0,
+  "persisted_fail_count": 0,
+  "persisted_inconclusive_count": 0,
+  "finding_records": [],
+  "reloaded": true,
+  "reports": [
+    "scan-71c5ef35-c674-42c7-85e6-c46ab9c6b81a.json",
+    "scan-71c5ef35-c674-42c7-85e6-c46ab9c6b81a.sarif",
+    "scan-71c5ef35-c674-42c7-85e6-c46ab9c6b81a.html",
+    "scan-71c5ef35-c674-42c7-85e6-c46ab9c6b81a.pdf"
+  ]
+}

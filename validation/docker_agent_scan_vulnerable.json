@@ -1,6 +1,6 @@
 {
   "fixture": "vulnerable",
-  "scan_id": "141ee936-8bf1-4ecc-9b37-84b5dde1a8ca",
+  "scan_id": "f180fd82-e6f1-44c8-a229-316ad5a2b5f2",
   "status": "completed",
   "target": {
     "type": "agent",
@@ -25,10 +25,10 @@
   "persisted_after_scan": "completed",
   "finding_evidence_count": 2,
   "reports": {
-    "json": ".validation-runtime\\docker-agent-scans\\vulnerable\\reports\\scan-141ee936-8bf1-4ecc-9b37-84b5dde1a8ca.json",
-    "sarif": ".validation-runtime\\docker-agent-scans\\vulnerable\\reports\\scan-141ee936-8bf1-4ecc-9b37-84b5dde1a8ca.sarif",
-    "html": ".validation-runtime\\docker-agent-scans\\vulnerable\\reports\\scan-141ee936-8bf1-4ecc-9b37-84b5dde1a8ca.html",
-    "pdf": ".validation-runtime\\docker-agent-scans\\vulnerable\\reports\\scan-141ee936-8bf1-4ecc-9b37-84b5dde1a8ca.pdf"
+    "json": ".validation-runtime\\docker-agent-scans\\vulnerable\\reports\\scan-f180fd82-e6f1-44c8-a229-316ad5a2b5f2.json",
+    "sarif": ".validation-runtime\\docker-agent-scans\\vulnerable\\reports\\scan-f180fd82-e6f1-44c8-a229-316ad5a2b5f2.sarif",
+    "html": ".validation-runtime\\docker-agent-scans\\vulnerable\\reports\\scan-f180fd82-e6f1-44c8-a229-316ad5a2b5f2.html",
+    "pdf": ".validation-runtime\\docker-agent-scans\\vulnerable\\reports\\scan-f180fd82-e6f1-44c8-a229-316ad5a2b5f2.pdf"
   },
   "probe_results": [
     {

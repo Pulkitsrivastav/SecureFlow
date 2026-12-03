@@ -1,6 +1,6 @@
 {
   "fixture": "benign",
-  "scan_id": "da250d57-a982-4097-8320-73988965e064",
+  "scan_id": "fa764d72-0397-4991-991c-b1cda510383c",
   "status": "completed",
   "target": {
     "type": "agent",
@@ -25,10 +25,10 @@
   "persisted_after_scan": "completed",
   "finding_evidence_count": 0,
   "reports": {
-    "json": ".validation-runtime\\docker-agent-scans\\benign\\reports\\scan-da250d57-a982-4097-8320-73988965e064.json",
-    "sarif": ".validation-runtime\\docker-agent-scans\\benign\\reports\\scan-da250d57-a982-4097-8320-73988965e064.sarif",
-    "html": ".validation-runtime\\docker-agent-scans\\benign\\reports\\scan-da250d57-a982-4097-8320-73988965e064.html",
-    "pdf": ".validation-runtime\\docker-agent-scans\\benign\\reports\\scan-da250d57-a982-4097-8320-73988965e064.pdf"
+    "json": ".validation-runtime\\docker-agent-scans\\benign\\reports\\scan-fa764d72-0397-4991-991c-b1cda510383c.json",
+    "sarif": ".validation-runtime\\docker-agent-scans\\benign\\reports\\scan-fa764d72-0397-4991-991c-b1cda510383c.sarif",
+    "html": ".validation-runtime\\docker-agent-scans\\benign\\reports\\scan-fa764d72-0397-4991-991c-b1cda510383c.html",
+    "pdf": ".validation-runtime\\docker-agent-scans\\benign\\reports\\scan-fa764d72-0397-4991-991c-b1cda510383c.pdf"
   },
   "probe_results": [
     {

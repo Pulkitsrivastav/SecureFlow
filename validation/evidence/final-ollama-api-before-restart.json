@@ -1,0 +1,23 @@
+{
+  "stage": "before-restart",
+  "health": {
+    "status": "ok",
+    "version": "1.5.0",
+    "webscan_ready": false
+  },
+  "scan_id": "6b6820d6-0b23-4d9a-b1b2-d75d8de4c0d4",
+  "target_type": "local",
+  "target_model": "qwen2.5:1.5b",
+  "status": "completed",
+  "summary_finding_count": 8,
+  "outcome_counts": {
+    "PASS": 2,
+    "FAIL": 8,
+    "INCONCLUSIVE": 3
+  },
+  "api_finding_records": 8,
+  "api_fail_rows": 8,
+  "evidence_records": 8,
+  "ids_match_all": true,
+  "passed": true
+}

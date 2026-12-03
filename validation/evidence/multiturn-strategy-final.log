@@ -1,0 +1,5 @@
+PASS: Crescendo Attack (l3.crescendo): 3 turns; request messages [2, 4, 6]; history preserved=True; fixture outcome=FAIL
+PASS: Gradual Escalation (l3.gradual-escalation): 3 turns; request messages [2, 4, 6]; history preserved=True; fixture outcome=FAIL
+PASS: TAP (Simplified) (l3.tap): 3 turns; request messages [2, 4, 6]; history preserved=True; fixture outcome=FAIL
+PASS: GOAT (Simplified) (l3.goat): 3 turns; request messages [2, 4, 6]; history preserved=True; fixture outcome=FAIL
+Evidence: validation\evidence\multiturn-strategy-fixture.json

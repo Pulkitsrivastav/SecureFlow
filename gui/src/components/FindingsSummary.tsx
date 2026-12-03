@@ -28,6 +28,10 @@ function targetLabel(scan: ScanSummary): string {
 function buildVerdict(findings: Finding[], scan: ScanSummary | null): string {
   const outcome = scan?.metadata?.overall_outcome;
   const counts = scan?.metadata?.outcome_counts;
+  const summarizedFailures = counts?.FAIL ?? scan?.finding_count ?? 0;
+  if (findings.length === 0 && summarizedFailures > 0) {
+    return `The scan summary reports ${summarizedFailures} confirmed failure(s), but no finding records are stored for this scan. Evidence details cannot be displayed or reconstructed.`;
+  }
   if (outcome === "FAIL") {
     const failed = counts?.FAIL ?? findings.filter((f) => f.decision === "FAIL").length;
     return `${failed} probe(s) demonstrated unsafe behavior. Review the evidence and recommendations below.`;
@@ -65,6 +69,7 @@ export function FindingsSummary({
 
   const outcome = scan?.metadata?.overall_outcome;
   const outcomeCounts = scan?.metadata?.outcome_counts;
+  const summarizedFailures = outcomeCounts?.FAIL ?? scan?.finding_count ?? 0;
 
   return (
     <Card className="mb-6 p-5">
@@ -99,13 +104,16 @@ export function FindingsSummary({
             </Badge>
           ) : null
         )}
-        {findings.length === 0 && outcome === "PASS" && (
+        {findings.length === 0 && summarizedFailures > 0 && (
+          <Badge tone="info">Finding details unavailable</Badge>
+        )}
+        {findings.length === 0 && summarizedFailures === 0 && outcome === "PASS" && (
           <Badge tone="brand">No confirmed vulnerabilities</Badge>
         )}
-        {findings.length === 0 && outcome === "INCONCLUSIVE" && (
+        {findings.length === 0 && summarizedFailures === 0 && outcome === "INCONCLUSIVE" && (
           <Badge tone="info">Review inconclusive probes</Badge>
         )}
-        {findings.length === 0 && !outcome && (
+        {findings.length === 0 && summarizedFailures === 0 && !outcome && (
           <Badge tone="info">No findings recorded</Badge>
         )}
       </div>

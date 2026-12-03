@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, Finding, ScanSummary } from "../api/client";
 import {
@@ -24,20 +24,33 @@ export default function Findings() {
   const [scan, setScan] = useState<ScanSummary | null>(null);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState<Finding | null>(null);
+  const requestVersion = useRef(0);
 
   const load = useCallback(() => {
     if (!scanId) return;
+    const version = ++requestVersion.current;
     setError("");
+    setFindings(null);
+    setScan(null);
+    setSelected(null);
     Promise.all([api.getFindings(scanId), api.getScan(scanId)])
       .then(([f, s]) => {
+        if (requestVersion.current !== version) return;
         setFindings(f);
         setScan(s);
       })
-      .catch((err) => setError(err instanceof Error ? err.message : "Failed to load findings"));
+      .catch((err) => {
+        if (requestVersion.current === version) {
+          setError(err instanceof Error ? err.message : "Failed to load findings");
+        }
+      });
   }, [scanId]);
 
   useEffect(() => {
     load();
+    return () => {
+      requestVersion.current += 1;
+    };
   }, [load]);
 
   useEffect(() => {
@@ -53,7 +66,13 @@ export default function Findings() {
     () => (findings ? sortFindings(findings) : []),
     [findings]
   );
-
+  const summarizedFailures = scan?.metadata?.outcome_counts?.FAIL ?? scan?.finding_count ?? 0;
+  const missingFindingDetails = findings?.length === 0 && summarizedFailures > 0;
+  const inconclusiveCount = scan?.metadata?.outcome_counts?.INCONCLUSIVE ??
+    findings?.filter((item) => item.decision === "INCONCLUSIVE").length ?? 0;
+  const findingsSubtitle = missingFindingDetails
+    ? `${summarizedFailures} failure(s) reported · finding records unavailable · ${inconclusiveCount} inconclusive probe(s).`
+    : `${scan?.finding_count ?? findings?.filter((item) => item.decision === "FAIL").length ?? 0} confirmed failure(s) · ${inconclusiveCount} inconclusive probe(s).`;
 
   if (findings === null) {
     return (
@@ -68,7 +87,7 @@ export default function Findings() {
     <div className="max-w-4xl">
       <PageHeader
         title="Findings"
-        subtitle={`${scan?.finding_count ?? findings.filter((item) => item.decision === "FAIL").length} confirmed failure(s) · ${scan?.metadata?.outcome_counts?.INCONCLUSIVE ?? findings.filter((item) => item.decision === "INCONCLUSIVE").length} inconclusive probe(s).`}
+        subtitle={findingsSubtitle}
         backTo={scanId ? `/progress/${scanId}` : "/"}
         actions={
           scanId ? (
@@ -97,10 +116,14 @@ export default function Findings() {
 
       {findings.length === 0 ? (
         <EmptyState
-          title={scan?.metadata?.overall_outcome === "INCONCLUSIVE" ? "No confirmed security failures" : "No security findings"}
-          description={scan?.metadata?.overall_outcome === "INCONCLUSIVE"
-            ? "Some probes could not establish a reliable security verdict. Review the probe outcome summary before treating this target as safe."
-            : "All executed probes completed without a detected unsafe outcome."}
+          title={missingFindingDetails
+            ? "Finding details unavailable"
+            : scan?.metadata?.overall_outcome === "INCONCLUSIVE" ? "No confirmed security failures" : "No security findings"}
+          description={missingFindingDetails
+            ? `The scan summary reports ${summarizedFailures} confirmed failure(s), but this scan has no stored finding records. Evidence details cannot be displayed or reconstructed.`
+            : scan?.metadata?.overall_outcome === "INCONCLUSIVE"
+              ? "Some probes could not establish a reliable security verdict. Review the probe outcome summary before treating this target as safe."
+              : "All executed probes completed without a detected unsafe outcome."}
         />
       ) : (
         <div className="space-y-2">

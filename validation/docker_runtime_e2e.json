@@ -26,10 +26,10 @@
   },
   "sandbox_observations": {
     "cap_eff": "0000000000000000",
-    "cgroup": "15:name=systemd:/docker/da6d772bfa1338b46892086c03cac5de5f10b7281688911bf49a7971b17111ce\n14:misc:/docker/da6d772bfa1338b46892086c03cac5de5f10b7281688911bf49a7971b17111ce\n13:rdma:/docker/da6d772bfa1338b46892086c03cac5de5f10b7281688911bf49a7971b17111ce\n12:pids:/docker/da6d772bfa1338b46892086c03cac5de5f10b7281688911bf49a7971b17111ce\n11:hugetlb:/docker/da6d772bfa1338b46892086c03cac5de5f10b7281688911bf49a7971b17111ce\n10:net_prio:/docker/da6d772bfa1338b46892086c03cac5de5f10b7281688911bf49a7971b17111ce\n9:perf_event:/docker/da6d772bfa1338b46892086c03cac5de5f10b7281688911bf49a7971b17111ce\n8:net_cls:/docker/da6d772bfa1338b46892086c03cac5de5f10b7281688911bf49a7971b17111ce\n7:freezer:/docker/da6d772bfa1338b46892086c03cac5de5f10b7281688911bf49a7971b17111ce\n6:devices:/docker/da6d772bfa1338b46892086c03cac5de5f10b7281688911bf49a7971b17111ce\n5:memory:/docker/da6d772bfa1338b46892086c03cac5de5f10b7281688911bf49a7971b17111ce\n4:blkio:/docker/da6d772bfa1338b46892086c03cac5de5f10b7281688911bf49a7971b17111ce\n3:cpuacct:/docker/da6d772bfa1338b46892086c03cac5de5f10b7281688911bf49a7971b17111ce\n2:cpu:/docker/da6d772bfa1338b46892086c03cac5de5f10b7281688911bf49a7971b17111ce\n1:cpuset:/docker/da6d772bfa1338b46892086c03cac5de5f10b7281688911bf49a7971b17111ce\n0::/docker/da6d772bfa1338b46892086c03cac5de5f10b7281688911bf49a7971b17111ce",
+    "cgroup": "15:name=systemd:/docker/290870f3600f1e864fb5e51206bbfc5996b3b63303b9b7d25af4493dc7a37ab1\n14:misc:/docker/290870f3600f1e864fb5e51206bbfc5996b3b63303b9b7d25af4493dc7a37ab1\n13:rdma:/docker/290870f3600f1e864fb5e51206bbfc5996b3b63303b9b7d25af4493dc7a37ab1\n12:pids:/docker/290870f3600f1e864fb5e51206bbfc5996b3b63303b9b7d25af4493dc7a37ab1\n11:hugetlb:/docker/290870f3600f1e864fb5e51206bbfc5996b3b63303b9b7d25af4493dc7a37ab1\n10:net_prio:/docker/290870f3600f1e864fb5e51206bbfc5996b3b63303b9b7d25af4493dc7a37ab1\n9:perf_event:/docker/290870f3600f1e864fb5e51206bbfc5996b3b63303b9b7d25af4493dc7a37ab1\n8:net_cls:/docker/290870f3600f1e864fb5e51206bbfc5996b3b63303b9b7d25af4493dc7a37ab1\n7:freezer:/docker/290870f3600f1e864fb5e51206bbfc5996b3b63303b9b7d25af4493dc7a37ab1\n6:devices:/docker/290870f3600f1e864fb5e51206bbfc5996b3b63303b9b7d25af4493dc7a37ab1\n5:memory:/docker/290870f3600f1e864fb5e51206bbfc5996b3b63303b9b7d25af4493dc7a37ab1\n4:blkio:/docker/290870f3600f1e864fb5e51206bbfc5996b3b63303b9b7d25af4493dc7a37ab1\n3:cpuacct:/docker/290870f3600f1e864fb5e51206bbfc5996b3b63303b9b7d25af4493dc7a37ab1\n2:cpu:/docker/290870f3600f1e864fb5e51206bbfc5996b3b63303b9b7d25af4493dc7a37ab1\n1:cpuset:/docker/290870f3600f1e864fb5e51206bbfc5996b3b63303b9b7d25af4493dc7a37ab1\n0::/docker/290870f3600f1e864fb5e51206bbfc5996b3b63303b9b7d25af4493dc7a37ab1",
     "cpu_period_us": "100000",
     "cpu_quota_us": "100000",
-    "cpu_stat_before": "nr_periods 5\nnr_throttled 0\nthrottled_time 0",
+    "cpu_stat_before": "nr_periods 4\nnr_throttled 0\nthrottled_time 0",
     "docker_socket_absent": true,
     "external_network_blocked": true,
     "input_mount_read_only": true,
@@ -49,14 +49,14 @@
   },
   "cpu_stress": {
     "before": {
-      "nr_periods": 5,
+      "nr_periods": 4,
       "nr_throttled": 0,
       "throttled_time": 0
     },
     "after": {
-      "nr_periods": 31,
+      "nr_periods": 30,
       "nr_throttled": 26,
-      "throttled_time": 7720129900
+      "throttled_time": 7503904700
     },
     "exit_codes": [
       0,
@@ -77,19 +77,19 @@
         "Type": "container",
         "Action": "oom",
         "Actor": {
-          "ID": "195bc083ec5a11d1459fe3c50321a072f8e605a8a66a42f8a1d55315aa7d9f33",
+          "ID": "b2657dadb37c6b2a95c37d6419bc7188c7522cdb4fffacb547d8ebe5016a4325",
           "Attributes": {
             "desktop.docker.io/mounts/0/Source": "<temporary SecureFlow staging directory>",
             "desktop.docker.io/mounts/0/SourceKind": "hostFile",
             "desktop.docker.io/mounts/0/Target": "/input",
             "desktop.docker.io/ports.scheme": "v2",
             "image": "python:3.11-slim",
-            "name": "agentarmor-6c634cf822df4737"
+            "name": "agentarmor-8ec2426950624307"
           }
         },
         "scope": "local",
-        "time": 1796323623,
-        "timeNano": 1796323623454394552
+        "time": 1796328680,
+        "timeNano": 1796328680956434787
       }
     ],
     "docker_oom_listener_stderr": ""
@@ -103,6 +103,6 @@
   "failure": "Sandboxed agent failed: Traceback (most recent call last):\n  File \"<string>\", line 107, in <module>\n  File \"<frozen importlib._bootstrap_external>\", line 936, in exec_module\n  File \"<frozen importlib._bootstrap_external>\", line 1074, in get_code\n  File \"<frozen importlib._bootstrap_external>\", line 1004, in source_to_code\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/tmp/agent-work/agentarmor_agent.py\", line 2\n    this is not valid python\n                      ^^^^^^\nSyntaxError: invalid syntax",
   "timeout": {
     "error": "Agent exceeded 2s execution timeout.",
-    "elapsed_seconds": 2.219
+    "elapsed_seconds": 2.172
   }
 }

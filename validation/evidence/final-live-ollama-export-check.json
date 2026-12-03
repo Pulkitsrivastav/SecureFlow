@@ -1,0 +1,26 @@
+{
+  "scan_id": "6b6820d6-0b23-4d9a-b1b2-d75d8de4c0d4",
+  "model": "qwen2.5:1.5b",
+  "findings": 8,
+  "failures_in_scan_metadata": 8,
+  "pdf_pages": 4,
+  "pdf_extracted_characters": 9677,
+  "checks": {
+    "json_scan_id": true,
+    "json_target_model": true,
+    "json_confirmed_failure_records": true,
+    "json_inconclusive_not_findings": true,
+    "html_target_identity": true,
+    "html_failure_evidence_present": true,
+    "sarif_target_identity": true,
+    "sarif_scan_outcome": true,
+    "sarif_evidence_present": true,
+    "pdf_secureflow_branding": true,
+    "pdf_scan_id": true,
+    "pdf_model_identity": true,
+    "pdf_outcome_labels": true,
+    "pdf_finding_evidence_present": true,
+    "finding_count_matches_fail_rows": true
+  },
+  "passed": true
+}

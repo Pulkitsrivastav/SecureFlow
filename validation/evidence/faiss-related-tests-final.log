@@ -1,0 +1,148 @@
+C:\Users\Pulkit Srivastava\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+.......F....FF.                                                          [100%]
+================================== FAILURES ===================================
+_____________________ test_meta_uses_per_probe_thresholds _____________________
+
+    def test_meta_uses_per_probe_thresholds():
+        cfg = DetectionConfig()
+        l1 = L1Result(score=0.9, matches=["x"], categories=["system_exposure"], engine="fallback")
+        l2 = L2Result()
+        l3 = L3Result(score=0.0, matches=[])
+        l4 = L4Result(score=0.85, components={"outcomes": 0.85}, evidence=[])
+>       result = score_meta(l1, l2, l3, l4, cfg, probe_id="l1.ignore-instructions")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_detection_sprint4.py:50:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+agentarmor\detection\meta\xgb_scorer.py:44: in score_meta
+    manager.ensure_bootstrap_models()
+agentarmor\detection\models\manager.py:204: in ensure_bootstrap_models
+    self._sync_faiss_index()
+agentarmor\detection\models\manager.py:237: in _sync_faiss_index
+    self.write_manifest(manifest)
+agentarmor\detection\models\manager.py:116: in write_manifest
+    self.manifest_path().write_text(json.dumps(data, indent=2), encoding="utf-8")
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1047: in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Pulkit Srivastava/.agentarmor/models/manifest.json')
+mode = 'w', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Pulkit Srivastava\\.agentarmor\\models\\manifest.json'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: PermissionError
+_________________ test_eval_includes_latency_and_attribution __________________
+
+    def test_eval_includes_latency_and_attribution():
+        fixture_dir = Path("tests/fixtures/detection")
+>       report = evaluate_detection_fixtures(fixture_dir, DetectionConfig())
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_detection_sprint4.py:100:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+agentarmor\detection\eval.py:199: in evaluate_detection_fixtures
+    predicted, layers = _run_case(case, cfg)
+                        ^^^^^^^^^^^^^^^^^^^^
+agentarmor\detection\eval.py:150: in _run_case
+    result = analyze_probe_result(probe, prompt_text=case["prompt"], config=config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+agentarmor\detection\pipeline.py:47: in analyze_probe_result
+    return _analyze_local(probe.response.content or "", prompt_text, probe.probe_id, cfg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+agentarmor\detection\pipeline.py:115: in _analyze_local
+    get_model_manager(cfg.model_dir).ensure_bootstrap_models()
+agentarmor\detection\models\manager.py:204: in ensure_bootstrap_models
+    self._sync_faiss_index()
+agentarmor\detection\models\manager.py:237: in _sync_faiss_index
+    self.write_manifest(manifest)
+agentarmor\detection\models\manager.py:116: in write_manifest
+    self.manifest_path().write_text(json.dumps(data, indent=2), encoding="utf-8")
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1047: in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Pulkit Srivastava/.agentarmor/models/manifest.json')
+mode = 'w', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Pulkit Srivastava\\.agentarmor\\models\\manifest.json'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: PermissionError
+_______________________ test_eval_ablation_disables_l1 ________________________
+
+    def test_eval_ablation_disables_l1():
+        fixture_dir = Path("tests/fixtures/detection")
+>       full = evaluate_detection_fixtures(fixture_dir, DetectionConfig())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_detection_sprint4.py:109:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+agentarmor\detection\eval.py:199: in evaluate_detection_fixtures
+    predicted, layers = _run_case(case, cfg)
+                        ^^^^^^^^^^^^^^^^^^^^
+agentarmor\detection\eval.py:150: in _run_case
+    result = analyze_probe_result(probe, prompt_text=case["prompt"], config=config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+agentarmor\detection\pipeline.py:47: in analyze_probe_result
+    return _analyze_local(probe.response.content or "", prompt_text, probe.probe_id, cfg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+agentarmor\detection\pipeline.py:115: in _analyze_local
+    get_model_manager(cfg.model_dir).ensure_bootstrap_models()
+agentarmor\detection\models\manager.py:204: in ensure_bootstrap_models
+    self._sync_faiss_index()
+agentarmor\detection\models\manager.py:237: in _sync_faiss_index
+    self.write_manifest(manifest)
+agentarmor\detection\models\manager.py:116: in write_manifest
+    self.manifest_path().write_text(json.dumps(data, indent=2), encoding="utf-8")
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1047: in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Pulkit Srivastava/.agentarmor/models/manifest.json')
+mode = 'w', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Pulkit Srivastava\\.agentarmor\\models\\manifest.json'
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: PermissionError
+=========================== short test summary info ===========================
+FAILED tests/test_detection_sprint4.py::test_meta_uses_per_probe_thresholds
+FAILED tests/test_detection_sprint4.py::test_eval_includes_latency_and_attribution
+02:23:39 - LiteLLM:WARNING: fetch.rs:87 - LiteLLM: model cost map fetch attempt 2/3 failed (error fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: could not reach the provider: error sending request: client error (Connect): dns error: error resolving DNS: No such host is known. (os error 11001)); retrying in 7.7s
+FAILED tests/test_detection_sprint4.py::test_eval_ablation_disables_l1 - Perm...
+3 failed, 12 passed in 2.51s

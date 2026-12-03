@@ -69,7 +69,7 @@
   ],
   "ollamaDiscoveryButton": true,
   "scanId": "a8245464-f2d1-48da-b632-c63ccb962a71",
-  "progressExcerpt": "SecureFlow\nOnline · v1.5.0\nBack\nScan complete\n\nReview findings and download reports below.\n\nCOMPLETED\nScan ID · a8245464-f2d1-48da-b632-c63ccb962a71\n\nScan complete\n\n5:36:26\n\n13 / 13 probes (100%)\n13\nProbes\n13\nCompleted\n8\nFindings\nShow technical log\n\nOverall result: FAIL\n\nPASS 2\nFAIL 8\nINCONCLUSIVE 3\nReview results · 8 confirmed failure(s)\nDownload reports\nManage exports",
+  "progressExcerpt": "SecureFlow\nOnline · v1.5.0\nBack\nScan complete\n\nReview findings and download reports below.\n\nCOMPLETED\nScan ID · a8245464-f2d1-48da-b632-c63ccb962a71\n\nScan complete\n\n8:14:02\n\n13 / 13 probes (100%)\n13\nProbes\n13\nCompleted\n8\nFindings\nShow technical log\n\nOverall result: FAIL\n\nPASS 2\nFAIL 8\nINCONCLUSIVE 3\nReview results · 8 confirmed failure(s)\nDownload reports\nManage exports",
   "reportsPageLoaded": true,
   "downloadFiles": [
     "scan-a8245464-f2d1-48da-b632-c63ccb962a71.html",

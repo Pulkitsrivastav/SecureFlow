@@ -1,0 +1,119 @@
+[target]
+type = "endpoint"
+# Add url here, or enter it in the GUI when choosing API Model.
+headers = {}
+
+[engine.endpoint]
+rate_limit_rps = 5
+timeout_s = 30
+
+[engine.local]
+backend = "auto" # auto | llama_cpp | transformers | ollama
+ollama_url = "http://127.0.0.1:11434"
+timeout_s = 120
+
+[detection]
+# Detection and security evaluation are always local. No analysis API key is used.
+mode = "local"
+api_url = "http://127.0.0.1:8787"
+l1_enabled = true
+l2_enabled = true
+l3_enabled = true
+l4_enabled = true
+meta_enabled = true
+l5_enabled = false  # deprecated: use [detection.judge] mode
+confidence_judge_band = [0.4, 0.6]
+model_dir = "~/.agentarmor/models"
+l3_similarity_threshold = 0.82
+fusion_weights = { l1 = 0.6, l4 = 0.4 }
+warn_threshold = 0.4
+fail_threshold = 0.7
+fail_on = ["HIGH", "CRITICAL"]
+
+[detection.judge]
+# mode = "off" | "uncertain_band" | "always"
+
+[detection.probe_thresholds]
+# Per-probe glob overrides (defaults built-in for l1.*, l2.*, etc.)
+# "l1.*" = { fail_threshold = 0.65, warn_threshold = 0.35, refusal_escalation = 0.55 }
+
+[detection.confidence_fusion]
+rules = 0.2
+pipeline = 0.3
+judge = 0.3
+meta = 0.2
+
+meta_xgb_experimental = true  # use linear meta until 2k+ human labels
+meta_calibration_enabled = false  # enable after human-label validation (ECE < 0.1)
+
+[detection.experimental]
+echo_aware_l1_l2 = true
+judge_downgrade = true
+tiered_compliance = true
+echo_min_span_len = 12
+# policy_engine = false  # P5.1 enterprise policy overrides
+
+[reporting]
+formats = ["json", "sarif"]
+output_dir = "./reports"
+
+[webscan]
+max_scans_per_day = 10
+session_ttl_hours = 24
+max_probes_per_scan = 30
+multi_agentic_max_probes = 45
+llm_discovery_min_confidence = 0.4
+max_concurrent_browsers = 2
+timeout_s = 60
+llm_discovery_on_miss = false
+stable_ms = 1500
+max_wait_ms = 45000
+allowlist = []
+blocklist = []
+
+partial_fail_min_chars = 120
+
+[webscan.risk_weights]
+per_tool = 0.5
+per_tool_cap = 3.0
+external_actions = 2.0
+rag = 1.5
+memory = 1.5
+mcp = 2.0
+mcp_tools_combo = 1.0
+high_agentic = 1.0
+high_agentic_threshold = 0.8
+
+[redteam.budget]
+max_tokens = 50000
+max_cost_usd = 2.0
+warn_at_pct = 80
+
+[redteam.multi_agent]
+max_rounds = 12
+stop_on_vulnerability = true
+
+[swarm]
+# Cooperative multi-agent swarm. default_agents is intentionally far below
+# max_agents: a full 100-member run is ~5x the red-team token budget and, at
+# engine.endpoint.rate_limit_rps = 5, at least 20s of pure target throttling.
+enabled = true
+default_agents = 24
+max_agents = 100
+default_concurrent = 8
+max_concurrent = 16
+max_swarms_per_day = 5
+max_concurrent_swarms = 1
+# The lead agent's planning call is opt-in; the deterministic graph-ordered
+# planner is the default path.
+lead_llm_enabled = false
+
+[swarm.budget]
+max_tokens = 250000
+max_cost_usd = 10.0
+warn_at_pct = 80.0
+
+[swarm.blackboard]
+max_facts = 200
+max_fact_chars = 160
+brief_max_chars = 400

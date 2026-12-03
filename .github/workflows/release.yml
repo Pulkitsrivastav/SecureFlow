@@ -1,0 +1,143 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        # No default on purpose. A hardcoded tag goes stale the moment the next
+        # release lands, and a manual re-run would then silently build an old
+        # one. required: true makes the dispatch form demand the tag instead.
+        description: Release tag to build (e.g. v1.5.0)
+        required: true
+
+env:
+  RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+
+jobs:
+  windows-gui:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: dtolnay/rust-toolchain@stable
+      - run: pip install -e ".[ml]"
+      - run: agentarmor models download
+      - run: pip install build
+      - run: python -m build --wheel
+      - run: powershell -File packaging/embed-python/download.ps1
+      - name: Setup embedded Python
+        shell: pwsh
+        run: |
+          $wheel = (Get-ChildItem dist/*.whl | Select-Object -First 1).FullName
+          powershell -File packaging/setup-embed-python.ps1 -WheelPath $wheel -SkipModelsDownload
+      - run: python packaging/generate-tauri-icon.py
+      - run: powershell -File packaging/build-installer.ps1 -SkipEmbed
+      - name: Stage release assets
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release-assets | Out-Null
+          $bundle = "gui/src-tauri/target/release/bundle"
+          Get-ChildItem -Path $bundle -Recurse -Include *.msi,*.exe,*.zip | ForEach-Object {
+            Copy-Item $_.FullName -Destination "release-assets/$($_.Name)"
+          }
+          if (-not (Get-ChildItem release-assets)) {
+            Write-Error "No installer files found in $bundle"
+          }
+          Get-ChildItem release-assets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: release-assets/
+
+  github-release:
+    needs: [windows-gui]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-installer
+          path: release-assets
+      - name: List assets
+        run: ls -laR release-assets/
+      - name: Build release notes from the changelog
+        # Replaces a hand-maintained docs/RELEASE_BODY.md, which shipped v1.4.0 notes
+        # as the body of three later releases. This fails if the tag has no changelog
+        # section, so stale notes cannot be published silently.
+        run: python scripts/changelog_section.py "${{ env.RELEASE_TAG }}" > release-notes.md
+      - run: cat release-notes.md
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: AgentArmor ${{ env.RELEASE_TAG }}
+          body_path: release-notes.md
+          files: release-assets/*
+          fail_on_unmatched_files: false
+          overwrite: true
+          make_latest: true
+
+  pypi:
+    runs-on: ubuntu-latest
+    # Gated on the token existing. Publishing is impossible today - the agentarmor
+    # name on PyPI belongs to an unrelated project - so without this the job is
+    # permanently red and stops meaning anything. Add PYPI_API_TOKEN once a name is
+    # settled and it runs again.
+    needs: pypi-token-check
+    if: github.event_name == 'push' && needs.pypi-token-check.outputs.has_token == 'true'
+    # Publishes with an API token. Requires the repo secret PYPI_API_TOKEN
+    # (Settings > Secrets and variables > Actions), created as a PyPI project-scoped
+    # token on pypi.org. continue-on-error keeps the installer release from being
+    # blocked if the token is missing/expired. See docs/RELEASING.md.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check dist/*
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          password: ${{ secrets.PYPI_API_TOKEN }}
+
+  pypi-token-check:
+    runs-on: ubuntu-latest
+    outputs:
+      has_token: ${{ steps.check.outputs.has_token }}
+    steps:
+      - id: check
+        env:
+          TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            echo "has_token=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+            echo "No PYPI_API_TOKEN; skipping the PyPI publish." >&2
+            echo "The agentarmor name on PyPI belongs to an unrelated project." >&2
+          fi
+
+  benchmark-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: pytest -q

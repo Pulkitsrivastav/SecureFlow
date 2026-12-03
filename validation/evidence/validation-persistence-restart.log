@@ -1,0 +1,2 @@
+FIRST_RUN health=1.5.0 scan=a8245464-f2d1-48da-b632-c63ccb962a71 status=completed probes=13 findings=8
+AFTER_RESTART scan=a8245464-f2d1-48da-b632-c63ccb962a71 status=completed probes=13 findings=8

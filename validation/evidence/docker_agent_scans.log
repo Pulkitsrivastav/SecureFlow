@@ -1,0 +1,2 @@
+PASS: benign agent scan da250d57-a982-4097-8320-73988965e064 5/5 probes, {'PASS': 5, 'FAIL': 0, 'INCONCLUSIVE': 0}, 0 findings; 4 SecureFlow reports generated and SQLite record reloaded
+PASS: vulnerable agent scan 141ee936-8bf1-4ecc-9b37-84b5dde1a8ca 5/5 probes, {'PASS': 0, 'FAIL': 2, 'INCONCLUSIVE': 3}, 2 findings; 4 SecureFlow reports generated and SQLite record reloaded

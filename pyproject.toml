@@ -1,0 +1,105 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentarmor"
+dynamic = ["version"]
+description = "Local-first AI security testing for local models, model APIs, and agent ZIP projects."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "AgentArmor" }]
+keywords = [
+    "llm-security",
+    "ai-security",
+    "red-teaming",
+    "prompt-injection",
+    "jailbreak",
+    "mcp",
+    "model-context-protocol",
+    "owasp-llm-top-10",
+    "agent-security",
+    "genai-security",
+    "ai-safety",
+    "security-scanner",
+    "chatbot-security",
+    "llmops",
+    "rag-security",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "typer>=0.12.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "httpx>=0.27.0",
+    "python-multipart>=0.0.9",
+    "sqlalchemy>=2.0.0",
+    "alembic>=1.14.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "tomli>=2.0.0; python_version < '3.11'",
+    "sse-starlette>=2.0.0",
+    "numpy>=1.24.0,<2.0",
+    "onnxruntime>=1.16.0",
+    "xgboost>=2.0.0; platform_system != 'Windows' or python_version >= '3.10'",
+    "litellm>=1.0.0",
+    "jinja2>=3.1.0",
+    "reportlab>=4.0.0",
+    "pyyaml>=6.0.0",
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+ml = [
+    "faiss-cpu>=1.7.4",
+    "tokenizers>=0.15.0",
+]
+browser = [
+    "playwright>=1.40.0",
+]
+local = [
+    "llama-cpp-python>=0.2.0",
+    "transformers>=4.40.0",
+    "torch>=2.0.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "faiss-cpu>=1.7.4",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+agentarmor = "agentarmor.cli.main:app"
+
+# The package version is read from agentarmor/__init__.py rather than written
+# here. Two independent version strings with one release checklist is what let
+# them drift: the checklist omitted __init__.py, so 1.4.1 through 1.4.3 all
+# shipped reporting 1.4.0 in /health, the GUI status pill and every PDF report.
+[tool.hatch.version]
+path = "agentarmor/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["agentarmor"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"benchmarks/suites" = "benchmarks/suites"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

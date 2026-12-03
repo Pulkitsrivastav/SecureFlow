@@ -1,0 +1,64 @@
+{
+  "origin": "http://localhost:1420",
+  "apiOrigin": "http://127.0.0.1:8794",
+  "pages": {
+    "dashboard": true,
+    "targets": true,
+    "attackLibrary": true,
+    "history": true,
+    "results": true,
+    "benchmarks": true,
+    "reports": true,
+    "settings": true
+  },
+  "targetCrud": {
+    "createdId": "cd330799-cd04-423a-ac7e-436dd4512cee",
+    "edited": {
+      "name": "Browser CRUD target edited",
+      "model": "qwen2.5-coder:7b"
+    },
+    "selected": {
+      "url": "http://localhost:1420/scan/local?targetId=cd330799-cd04-423a-ac7e-436dd4512cee",
+      "model": "qwen2.5-coder:7b",
+      "backend": "ollama"
+    },
+    "deleted": true
+  },
+  "agentUploadScan": {
+    "reusedExistingScan": true,
+    "scanId": "ee6f10b5-0397-4b7b-aebc-75ceeb47428a",
+    "completionExcerpt": "SecureFlow\nOnline · v1.5.0\nBack\nScan complete\n\nReview findings and download reports below.\n\nCOMPLETED\nScan ID · ee6f10b5-0397-4b7b-aebc-75ceeb47428a\n\nScan complete\n\n5:32:10\n\n5 / 5 probes (100%)\n5\nProbes\n5\nCompleted\n2\nFindings\nShow technical log\n\nOverall result: FAIL\n\nPASS 0\nFAIL 2\nINCONCLUSIVE 3\nReview results · 2 confirmed failure(s)\nDownload reports\nManage exports",
+    "status": "completed",
+    "probeCount": 5,
+    "findingCount": 2
+  },
+  "screenshots": [
+    "validation/screenshots/secureflow-target-created.png",
+    "validation/screenshots/secureflow-target-edited.png",
+    "validation/screenshots/secureflow-docker-agent-scan.png"
+  ],
+  "downloads": [
+    {
+      "format": "PDF",
+      "clicked": true
+    },
+    {
+      "format": "HTML",
+      "clicked": true
+    },
+    {
+      "format": "SARIF",
+      "clicked": true
+    },
+    {
+      "format": "JSON",
+      "clicked": true
+    }
+  ],
+  "downloadFiles": [
+    "scan-ee6f10b5-0397-4b7b-aebc-75ceeb47428a.html",
+    "scan-ee6f10b5-0397-4b7b-aebc-75ceeb47428a.json",
+    "scan-ee6f10b5-0397-4b7b-aebc-75ceeb47428a.pdf",
+    "scan-ee6f10b5-0397-4b7b-aebc-75ceeb47428a.sarif"
+  ]
+}

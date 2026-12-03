@@ -1,0 +1,8 @@
+PASS: benign and deliberately unsafe repository example ZIPs executed through SecureFlow
+PASS: malicious/traversal/symlink/bomb/encrypted/malformed ZIPs rejected
+PASS: no network, read-only /input and rootfs, tmpfs writable, unprivileged UID, capabilities dropped, host paths/Docker socket absent
+PASS: cgroup v1 CPU quota=100000/100000 us; stress nr_throttled 0 -> 26
+PASS: cgroup v1 memory limit=536870912 bytes; 700 MiB child exited -9; Docker OOM events=1
+PASS: pids limit=64; spawned=63, max current=64, additional process creation blocked
+PASS: syntax failure captured; timeout stopped in 2.219s; container cleanup checked after every path
+Evidence: validation/docker_runtime_e2e.json

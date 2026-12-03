@@ -1,0 +1,13 @@
+
+> agentarmor-gui@1.5.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/Pulkit Srivastava/Desktop/3-12-26/SecureFlow_Completed_Project/SecureFlow/gui
+
+
+ Test Files  4 passed (4)
+      Tests  41 passed (41)
+   Start at  00:41:42
+   Duration  6.09s (environment 78%, setup 13%, import 7%, transform 1%, tests 1%)
+

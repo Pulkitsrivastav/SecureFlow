@@ -1,0 +1,26 @@
+[package]
+name = "agentarmor-gui"
+version = "1.5.0"
+description = "AgentArmor Desktop"
+authors = ["AgentArmor"]
+edition = "2021"
+
+[lib]
+name = "agentarmor_gui_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

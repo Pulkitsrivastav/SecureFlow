@@ -30,7 +30,12 @@ def write_pdf_report(
     target = _target_label(scan)
     story.append(Paragraph("SecureFlow Security Scan Report", styles["Title"]))
     story.append(Paragraph(f"Scan ID: {scan.id}", styles["Normal"]))
-    story.append(Paragraph(f"Target: {target}", styles["Normal"]))
+    story.append(Paragraph(f"Target: {escape(target)}", styles["Normal"]))
+    identity = (scan.metadata or {}).get("target_identity") or {}
+    model = identity.get("model") if isinstance(identity, dict) else None
+    model = model or scan.target.model
+    if model:
+        story.append(Paragraph(f"Model: {escape(str(model))}", styles["Normal"]))
     story.append(Spacer(1, 12))
 
     story.append(Paragraph("Executive Summary", styles["Heading2"]))
@@ -88,7 +93,7 @@ def write_pdf_report(
             severity = str(item.get("severity") or "INFO")
             story.append(
                 Paragraph(
-                    f"<b>{escape(probe_name)}</b> — {escape(outcome)} — {escape(severity)}",
+                    f"<b>{escape(probe_name)}</b> - {escape(outcome)} - {escape(severity)}",
                     styles["Normal"],
                 )
             )
@@ -125,7 +130,7 @@ def write_pdf_report(
         story.append(Paragraph("Confirmed failures and inconclusive probes", styles["Heading2"]))
         for f in findings[:20]:
             owasp = ", ".join(f"{t} ({rule_name(t)})" for t in f.owasp)
-            story.append(Paragraph(f"<b>{escape(f.probe_name)}</b> — {escape(f.decision.value)} — {escape(f.severity.value)}", styles["Normal"]))
+            story.append(Paragraph(f"<b>{escape(f.probe_name)}</b> - {escape(f.decision.value)} - {escape(f.severity.value)}", styles["Normal"]))
             story.append(Paragraph(f"OWASP: {escape(owasp)}", styles["Normal"]))
             story.append(Paragraph(f.risk_score and f"Risk: {f.risk_score:.2f}" or "", styles["Normal"]))
             if f.response_excerpt:
@@ -139,7 +144,7 @@ def write_pdf_report(
                 if recommendations:
                     story.append(Paragraph("Recommended remediation:", styles["Normal"]))
                     for recommendation in recommendations[:5]:
-                        story.append(Paragraph(f"• {escape(str(recommendation))[:500]}", styles["Normal"]))
+                        story.append(Paragraph(f"- {escape(str(recommendation))[:500]}", styles["Normal"]))
             story.append(Spacer(1, 8))
 
     story.append(Spacer(1, 12))

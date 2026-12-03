@@ -1,0 +1,23 @@
+{
+  "source": "current PDF writer regenerated from persisted browser scan",
+  "page_count": 1,
+  "page_text_lengths": [
+    2113
+  ],
+  "text_characters": 2113,
+  "replacement_characters": 0,
+  "secureflow_branding": true,
+  "target_identity": true,
+  "model_identity": true,
+  "scan_id": true,
+  "findings": {
+    "tool_abuse": true,
+    "permission_escalation": true,
+    "two_high_findings": true
+  },
+  "decision_labels": {
+    "PASS": true,
+    "FAIL": true,
+    "INCONCLUSIVE": true
+  }
+}

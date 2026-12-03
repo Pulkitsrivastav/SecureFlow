@@ -28,7 +28,10 @@ def test_csv_report(tmp_path):
 
 
 def test_pdf_report(tmp_path):
-    scan = Scan(target=Target(type=TargetType.MCP, mcp_target="./mcp"), probe_count=5)
+    scan = Scan(
+        target=Target(type=TargetType.MCP, mcp_target="./mcp", model="fixture-model-7b"),
+        probe_count=5,
+    )
     findings = [
         Finding(
             scan_id=scan.id,
